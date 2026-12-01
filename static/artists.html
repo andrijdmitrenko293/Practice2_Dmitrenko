@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Виконавці</title>
+    <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+<header>
+    <nav class="menu">
+        <a href="index.html">Головна</a>
+        <a href="albums.html">Альбоми</a>
+        <a href="artists.html" class="active">Виконавці</a>
+        <a href="about.html">Про нас</a>
+    </nav>
+</header>
+<main>
+    <h1>Виконавці</h1>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>№</th><th>Назва</th><th>Країна</th><th>Рік заснування</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Queen</td><td>Велика Британія</td><td>1970</td></tr>
+                <tr><td>2</td><td>Pink Floyd</td><td>Велика Британія</td><td>1965</td></tr>
+                <tr><td>3</td><td>Океан Ельзи</td><td>Україна</td><td>1994</td></tr>
+                <tr><td>4</td><td>Daft Punk</td><td>Франція</td><td>1993</td></tr>
+                <tr><td>5</td><td>Miles Davis</td><td>США</td><td>1944</td></tr>
+                <tr><td>6</td><td>Adele</td><td>Велика Британія</td><td>2006</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <section>
+        <h2>Додати виконавця</h2>
+        <form method="post" action="https://httpbin.org/post">
+            <label for="an">Назва *</label>
+            <input id="an" name="Name" required maxlength="80" />
+
+            <label for="ac">Країна</label>
+            <input id="ac" name="Country" maxlength="60" />
+
+            <label for="ay">Рік заснування</label>
+            <input id="ay" name="FormedYear" type="number" min="1900" max="2026" />
+
+            <button type="submit">Зберегти</button>
+        </form>
+    </section>
+</main>
+<footer>&copy; 2026 Каталог музичного магазину</footer>
+</body>
+</html>

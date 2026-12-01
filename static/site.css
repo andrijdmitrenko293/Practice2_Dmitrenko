@@ -1,0 +1,35 @@
+body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; color: #212529; }
+/*Стиль меню */
+.menu { background: #343a40; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.menu a { color: #fff; text-decoration: none; }
+.menu a.active, .menu a:hover { color: #ffc107; }
+/*Стиль основного контента */
+main { max-width: 960px; margin: 0 auto; padding: 16px; }
+main a { color: #0d6efd; }
+main a:hover { color: #ffc107; }
+tbody tr:nth-child(even) { background: #f8f9fa; }
+button { cursor: pointer; }
+
+/*Стиль таблиці */
+.table-wrap { overflow-x: auto; margin-bottom: 24px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #dee2e6; padding: 6px 10px; text-align: left; }
+th { background: #9c9d9d; }
+/*Щоб при наводі на таблицю рядок підсвічувався */
+tbody tr:hover { background: #e8ebed; }
+
+/*Стиль форми */
+form { display: grid; grid-template-columns: 180px 1fr; gap: 8px 12px; max-width: 560px; }
+form button { grid-column: 2; justify-self: start; padding: 8px 20px; }
+input, select { padding: 6px; }
+input:invalid { border-color: #dc3545; }
+
+/*Стиль футера */
+footer { text-align: center; padding: 12px; color: #6c757d; }
+
+/*Адаптивність */
+@media (max-width: 576px) {
+    form { grid-template-columns: 1fr; }
+    form button { grid-column: 1; }
+    th, td { padding: 4px 6px; font-size: 14px; }
+}
