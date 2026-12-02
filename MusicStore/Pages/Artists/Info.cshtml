@@ -1,0 +1,14 @@
+@page "{artist?}"
+@model MusicStore.Pages.Artists.InfoModel
+@{
+    ViewData["Title"] = "Інформація про виконавця";
+}
+<h1>@ViewData["Title"]</h1>
+@if (string.IsNullOrWhiteSpace(Model.Artist))
+{
+    <p>Вкажіть виконавця в адресі, наприклад /Artists/Info/Queen</p>
+}
+else
+{
+    <p>Інформація про: @Model.Artist</p>
+}
