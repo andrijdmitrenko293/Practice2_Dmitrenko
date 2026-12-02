@@ -22,7 +22,7 @@ tbody tr:hover { background: #e8ebed; }
 form { display: grid; grid-template-columns: 180px 1fr; gap: 8px 12px; max-width: 560px; }
 form button { grid-column: 2; justify-self: start; padding: 8px 20px; }
 input, select { padding: 6px; }
-input:invalid { border-color: #dc3545; }
+input:invalid { border-color: #ffc107; }
 
 /*Стиль футера */
 footer { text-align: center; padding: 12px; color: #6c757d; }
