@@ -1,0 +1,35 @@
+@{
+    var current = ViewContext.RouteData.Values["ActivePage"]?.ToString() ?? "";
+    string Active(string page) => string.Equals(current, page, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+<nav class="navbar navbar-expand-sm navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" asp-page="/Index">Каталог музичного магазину</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-target="#navbarSupportedContent"
+                data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Меню">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainMenu">
+            <ul class="navbar-nav me-auto mb-2 mb-sm-0">
+                <li class="nav-link">
+                    <a class="nav-link @Active("/Index")" asp-page="/Index">Головна</a>
+                </li>
+                <li class="nav-link">
+                    <a class="nav-link @Active("/Albums/Index")" asp-page="/Albums">Альбоми</a>
+                </li>
+                <li action="" class="nav-link">
+                    <a class="nav-link @Active("/Artists/Index")" asp-page="/Artists">Виконавці</a>
+                </li>
+                <li class="nav-link">
+                    <a class="nav-link @Active("/Years/Index")" asp-page="/Years">Рік</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @Active("/About")" asp-page="/About">Про нас</a>
+                </li>
+                <li class="nav-link">
+                    <a class="nav-link @Active("/Contacts")" asp-page="/Contacts">Контакти</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

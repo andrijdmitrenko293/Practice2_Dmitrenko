@@ -1,10 +1,44 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Головна";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<div class="p-5 mb-4 bg-light rounded-3 hero">
+    <div class="container-fluid py-3">
+        <h1 class="display-5 fw-bold">Каталог музичного магазину</h1>
+        <p class="col-md-8 fs-5">Альбоми різних жанрів на вінілі та CD: від класики до сучасної музики. Перегляньте
+            каталог або дізнайтесь більше про виконавців.</p>
+            <a class="btn btn-warning btn-lg" asp-page="/Albums/Index">Переглянути альбоми</a>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        <div class="col">
+            <div class="card h-100 shadow-sm album-card">
+                <div class="card-body">
+                    <h5 class="card-title">Альбоми</h5>
+                    <p class="card-text">Каталог альбомів у вигляді таблиці та карток.</p>
+                    <a asp-page="/Albums/Index" class="btn btn-outline-primary">Відкрити</a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100 shadow-sm album-card">
+                <div class="card-body">
+                    <h5 class="card-title">Виконавці</h5>
+                    <p class="card-text">Інформація про виконавців.</p>
+                    <a asp-page="/Artists/Info" asp-route-artist="Queen" class="btn btn-outline-primary">Відкрити</a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100 shadow-sm album-card">
+                <div class="card-body">
+                    <h5 class="card-title">Контакти</h5>
+                    <p class="card-text">Адреса, телефон і години роботи магазину.</p>
+                    <a asp-page="/Contacts" class="btn btn-outline-primary">Відкрити</a>
+                </div>
+            </div>
+        </div>
+    </div>

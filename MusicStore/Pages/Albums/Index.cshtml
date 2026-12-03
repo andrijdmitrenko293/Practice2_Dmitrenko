@@ -2,6 +2,77 @@
 @model MusicStore.Pages.Albums.IndexModel
 @{
     ViewData["Title"] = "Альбоми";
+    string view = Request.Query["view"] == "cards" ? "cards" : "table";
+    decimal avg = Model.Albums.Count > 0 ? Model.Albums.Average(a => a.Price) : 0;
+    decimal sum = Model.Albums.Sum(a => a.Price);
 }
-<h1>@ViewData["Title"]</h1>
-<p>Тут буде список альбомів музичного магазину.</p>
+
+@section Header {
+    <p class="lead text-muted">Каталог альбомів музичного магазину: перегляд у вигляді таблиці або карток.</p>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Альбоми (@Model.Albums.Count)</h1>
+    <div class="btn-group">
+        <a class="btn btn-outline-secondary @(view == "table" ? "active" : "")" asp-route-view="table">Таблиця</a>
+        <a class="btn btn-outline-secondary @(view == "cards" ? "active" : "")" asp-route-view="cards">Картки</a>
+    </div>
+</div>
+
+@if (Model.Albums.Count == 0)
+{
+    <div class="alert alert-info">Записів немає</div>
+}
+else if (view == "cards")
+{
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        @foreach (var a in Model.Albums)
+        {
+            <div class="col">
+                <partial name="_AlbumCard" model="a" />
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Назва</th>
+                    <th>Виконавець</th>
+                    <th class="text-end">Рік</th>
+                    <th>Жанр</th>
+                    <th class="text-end">Ціна, грн</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model.Albums)
+                {
+                    <tr>
+                        <td>@a.Id</td>
+                        <td>
+                            @a.Title
+                            @if (a.Year < 1990)
+                            {
+                                <span class="badge bg-warning text-dark">Класика</span>
+                            }
+                        </td>
+                        <td>@a.ArtistName</td>
+                        <td class="text-end">@a.Year</td>
+                        <td>@a.Genre</td>
+                        <td class="text-end">@a.Price.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot class="table-light fw-bold">
+                <tr>
+                    <td colspan="5">Підсумок: альбомів – @Model.Albums.Count, середня ціна – @avg.ToString("N2") грн</td>
+                    <td class="text-end">@sum.ToString("N2")</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+}

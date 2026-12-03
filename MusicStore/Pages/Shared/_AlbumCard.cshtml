@@ -1,0 +1,15 @@
+@model MusicStore.Models.Album
+<div class="card h-100 shadow-sm album-card">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Title
+            @if (Model.Year < 1990)
+            {
+                <span class="badge bg-danger">Classic</span>
+            }
+        </h5>
+        <h6 class="card-subtitle mb-2 text-muted">@Model.ArtistName</h6>
+        <p class="card-text mb-1">Жанр: @Model.Genre</p>
+        <p class="card-text mb-1">Рік: @Model.Year</p>
+    </div>
+    <div class="card-footer fw-bold">@Model.Price.ToString("N2")грн</div>
+</div>
