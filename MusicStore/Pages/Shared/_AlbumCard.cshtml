@@ -1,15 +1,30 @@
 @model MusicStore.Models.Album
+@{
+    string view = Context.Request.Query["view"] == "cards" ? "cards" : "table";
+    string? search = Context.Request.Query["search"];
+}
+
 <div class="card h-100 shadow-sm album-card">
     <div class="card-body">
-        <h5 class="card-title">@Model.Title
+        <h5 class="card-title">
+            @Model.Title
             @if (Model.Year < 1990)
             {
-                <span class="badge bg-danger">Classic</span>
+                <span class="badge bg-warning text-dark">Класика</span>
             }
         </h5>
         <h6 class="card-subtitle mb-2 text-muted">@Model.ArtistName</h6>
         <p class="card-text mb-1">Жанр: @Model.Genre</p>
-        <p class="card-text mb-1">Рік: @Model.Year</p>
+        <p class="card-text mb-0">Рік: @Model.Year</p>
     </div>
-    <div class="card-footer fw-bold">@Model.Price.ToString("N2")грн</div>
+    <div class="card-footer">
+        <div class="fw-bold mb-2">@Model.Price.ToString("N2") грн</div>
+        <div class="d-flex gap-2">
+            <a asp-page="/Albums/Details" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-primary">Деталі</a>
+            <form method="post" asp-page="/Albums/Index" asp-page-handler="Delete" asp-route-id="@Model.Id"
+                  asp-route-view="@view" asp-route-search="@search" onsubmit="return confirm('Видалити альбом?');">
+                <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
+            </form>
+        </div>
+    </div>
 </div>

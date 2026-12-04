@@ -14,9 +14,22 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Альбоми (@Model.Albums.Count)</h1>
     <div class="btn-group">
-        <a class="btn btn-outline-secondary @(view == "table" ? "active" : "")" asp-route-view="table">Таблиця</a>
-        <a class="btn btn-outline-secondary @(view == "cards" ? "active" : "")" asp-route-view="cards">Картки</a>
+        <a class="btn btn-outline-secondary @(view == "table" ? "active" : "")" asp-route-view="table"
+           asp-route-search="@Model.Search">Таблиця</a>
+        <a class="btn btn-outline-secondary @(view == "cards" ? "active" : "")" asp-route-view="cards"
+           asp-route-search="@Model.Search">Картки</a>
     </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <form method="get" class="d-flex gap-2">
+        <input type="hidden" name="view" value="@view" />
+        <input asp-for="Search" class="form-control" placeholder="Пошук за назвою" />
+        <button type="submit" class="btn btn-primary">Знайти</button>
+        <a class="btn btn-link" asp-route-view="@view">Скинути</a>
+    </form>
+    <a asp-page="Create" class="btn btn-success">Додати</a>
+    <a asp-page-handler="Export" asp-route-search="@Model.Search" class="btn btn-outline-success">Експорт CSV</a>
 </div>
 
 @if (Model.Albums.Count == 0)
@@ -46,6 +59,7 @@ else
                     <th class="text-end">Рік</th>
                     <th>Жанр</th>
                     <th class="text-end">Ціна, грн</th>
+                    <th>Дії</th>
                 </tr>
             </thead>
             <tbody>
@@ -64,6 +78,13 @@ else
                         <td class="text-end">@a.Year</td>
                         <td>@a.Genre</td>
                         <td class="text-end">@a.Price.ToString("N2")</td>
+                        <td class="text-nowrap">
+                            <a asp-page="Details" asp-route-id="@a.Id" class="btn btn-sm btn-outline-primary">Деталі</a>
+                            <form method="post" asp-page-handler="Delete" asp-route-id="@a.Id" class="d-inline"
+                                  onsubmit="return confirm('Видалити альбом?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
+                            </form>
+                        </td>
                     </tr>
                 }
             </tbody>
@@ -71,6 +92,7 @@ else
                 <tr>
                     <td colspan="5">Підсумок: альбомів – @Model.Albums.Count, середня ціна – @avg.ToString("N2") грн</td>
                     <td class="text-end">@sum.ToString("N2")</td>
+                    <td></td>
                 </tr>
             </tfoot>
         </table>

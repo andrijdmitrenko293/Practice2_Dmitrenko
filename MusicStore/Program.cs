@@ -1,7 +1,9 @@
 var builder = WebApplication.CreateBuilder(args); // створює конструктор застосунку: конфігурація, журналювання, сервер Kestrel
 
 // Add services to the container.
-builder.Services.AddRazorPages(); // реєструє сервіси Razor Pages у контейнері залежностей
+builder.Services.AddRazorPages() // реєструє сервіси Razor Pages у контейнері залежностей
+    .AddMvcOptions(o => o.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true); // вимикає автоматичні англійські повідомлення «field is required» для string, щоб працювали перевірки
+
 
 var app = builder.Build(); // збирає застосунок; далі налаштовується конвеєр middleware
 

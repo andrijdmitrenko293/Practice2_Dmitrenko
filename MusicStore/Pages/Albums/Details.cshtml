@@ -1,0 +1,38 @@
+@page
+@model MusicStore.Pages.Albums.DetailsModel
+@{
+    ViewData["Title"] = "Details";
+}
+<h1 class="h3">Details
+    @Model.Album.Title
+    @if (Model.Album.Year < 1990)
+    {
+        <span class="badge bg-warning text-dark">Класика</span>
+    }
+</h1>
+<dl class="row">
+    <dt class="col-sm-3">Виконавець</dt>
+    <dd class="col-sm-9">@Model.Album.ArtistName</dd>
+    <dt class="col-sm-3">Рік</dt>
+    <dd class="col-sm-9">@Model.Album.Year</dd>
+    <dt class="col-sm-3">Жанр</dt>
+    <dd class="col-sm-9">@Model.Album.Genre</dd>
+    <dt class="col-sm-3">Ціна</dt>
+    <dd class="col-sm-9">@Model.Album.Price.ToString("N2") грн</dd>
+</dl>
+
+<form method="post" asp-page-handler="Wish" asp-route-id="@Model.Album.Id" class="d-inline">
+    <button type="submit" class="btn btn-warning">Додати до списку побажань</button>
+</form>
+<a asp-page="Index" class="btn btn-secondary">До списку</a>
+
+@if (Model.Wishlist.Count > 0)
+{
+    <h2 class="h5 mt-4">Список побажань</h2>
+    <ul>
+        @foreach (var w in Model.Wishlist)
+        {
+            <li>@w</li>
+        }
+    </ul>
+}

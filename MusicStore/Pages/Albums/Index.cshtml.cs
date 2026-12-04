@@ -1,3 +1,6 @@
+using System.Globalization;
+using System.Text;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MusicStore.Models;
 
@@ -5,20 +8,50 @@ namespace MusicStore.Pages.Albums;
 
 public class IndexModel : PageModel
 {
+    [BindProperty(SupportsGet = true)]
+    public string? Search { get; set; }
+
     public List<Album> Albums { get; private set; } = new();
+
     public void OnGet()
     {
-        Albums = new List<Album>
-        {
-            new() { Id = 1, Title = "A Night at the Opera", ArtistName = "Queen", Year = 1975, Genre = "Рок", Price = 650m },
-            new() { Id = 2, Title = "The Dark Side of the Moon", ArtistName = "Pink Floyd", Year = 1973, Genre = "Рок", Price = 720m },
-            new() { Id = 3, Title = "Thriller", ArtistName = "Michael Jackson", Year = 1982, Genre = "Поп", Price = 580m },
-            new() { Id = 4, Title = "Kind of Blue", ArtistName = "Miles Davis", Year = 1959, Genre = "Джаз", Price = 600m },
-            new() { Id = 5, Title = "Nevermind", ArtistName = "Nirvana", Year = 1991, Genre = "Рок", Price = 540m },
-            new() { Id = 6, Title = "Земля", ArtistName = "Океан Ельзи", Year = 2013, Genre = "Рок", Price = 480m },
-            new() { Id = 7, Title = "Random Access Memories", ArtistName = "Daft Punk", Year = 2013, Genre = "Електроніка", Price = 690m },
-            new() { Id = 8, Title = "21", ArtistName = "Adele", Year = 2011, Genre = "Поп", Price = 520m },
-            new() { Id = 9, Title = "Abbey Road", ArtistName = "The Beatles", Year = 1969, Genre = "Рок", Price = 750m }
-        };
+        Albums = Filter();
     }
+
+    public IActionResult OnPostDelete(int id, string? view)
+    {
+        TempData["Message"] = AlbumStore.Remove(id) ? "Альбом видалено." : "Альбом не знайдено.";
+        return RedirectToPage(new { view, Search });
+    }
+
+    public IActionResult OnGetExport()
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("Id;Назва;Виконавець;Рік;Жанр;Ціна");
+        foreach (var a in Filter())
+        {
+            sb.AppendLine(string.Join(";",
+                a.Id, Csv(a.Title), Csv(a.ArtistName), a.Year, Csv(a.Genre),
+                a.Price.ToString("0.00", CultureInfo.InvariantCulture)));
+        }
+
+        // UTF-8 з BOM, щоб Excel правильно відкрив кирилицю
+        var bytes = new UTF8Encoding(true).GetPreamble()
+            .Concat(Encoding.UTF8.GetBytes(sb.ToString()))
+            .ToArray();
+        return File(bytes, "text/csv; charset=utf-8", "albums.csv");
+    }
+
+    private List<Album> Filter()
+    {
+        var list = AlbumStore.GetAll();
+        if (!string.IsNullOrWhiteSpace(Search))
+        {
+            list = list.Where(a => a.Title.Contains(Search, StringComparison.OrdinalIgnoreCase)).ToList();
+        }
+        return list;
+    }
+
+    private static string Csv(string s) =>
+        s.Contains(';') || s.Contains('"') ? "\"" + s.Replace("\"", "\"\"") + "\"" : s;
 }
