@@ -84,6 +84,7 @@ else
                                   onsubmit="return confirm('Видалити альбом?');">
                                 <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
                             </form>
+                            <a asp-page="Edit" asp-route-id="@a.Id" class="btn btn-sm btn-outline-primary">Редагувати</a>
                         </td>
                     </tr>
                 }

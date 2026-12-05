@@ -16,17 +16,18 @@ namespace MusicStore.Pages.Albums
 
         public IActionResult OnPost()
         {
-            if (string.IsNullOrWhiteSpace(Album.Title))
-                ModelState.AddModelError("Album.Title", "Вкажіть назву альбому.");
-            if (string.IsNullOrWhiteSpace(Album.ArtistName))
-                ModelState.AddModelError("Album.ArtistName", "Вкажіть виконавця.");
-            if (Album.Year < 1900 || Album.Year > DateTime.Now.Year)
-                ModelState.AddModelError("Album.Year", $"Рік має бути від 1900 до {DateTime.Now.Year}.");
-            if (Album.Price <= 0)
-                ModelState.AddModelError("Album.Price", "Ціна має бути більшою за нуль.");
-
             if (!ModelState.IsValid)
             {
+                return Page();
+            }
+
+            bool exists = AlbumStore.GetAll().Any(a =>
+                a.Title.Equals(Album.Title.Trim(), StringComparison.OrdinalIgnoreCase) &&
+                a.ArtistName.Equals(Album.ArtistName.Trim(), StringComparison.OrdinalIgnoreCase));
+
+            if (exists)
+            {
+                ModelState.AddModelError(string.Empty, "Альбом із такою назвою та виконавцем уже існує.");
                 return Page();
             }
 

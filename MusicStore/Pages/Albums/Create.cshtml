@@ -4,33 +4,13 @@
     ViewData["Title"] = "Новий альбом";
 }
 
-<h1 class="h3">Новий альбом</h1>
-<form method="post" class="col-md-6">
-    <div class="mb-3">
-        <label asp-for="Album.Title" class="form-label">Назва альбому</label>
-        <input asp-for="Album.Title" class="form-control" />
-        <span asp-validation-for="Album.Title" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Album.ArtistName" class="form-label">Виконавець</label>
-        <input asp-for="Album.ArtistName" class="form-control" />
-        <span asp-validation-for="Album.ArtistName" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Album.Year" class="form-label">Рік випуску</label>
-        <input asp-for="Album.Year" class="form-control" />
-        <span asp-validation-for="Album.Year" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Album.Genre" class="form-label">Жанр</label>
-        <input asp-for="Album.Genre" class="form-control" />
-        <span asp-validation-for="Album.Genre" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Album.Price" class="form-label">Ціна</label>
-        <input asp-for="Album.Price" class="form-control" />
-        <span asp-validation-for="Album.Price" class="text-danger"></span>
-    </div>
+<h1 class="h3 mb-3">Новий альбом</h1>
+<form method="post" novalidate class="col-md-6">
+    <partial name="_Form" for="Album" />
     <button type="submit" class="btn btn-primary">Створити</button>
-    <a asp-action="Index" class="btn btn-link">Скасувати</a>
+    <a asp-page="Index" class="btn btn-link">Скасувати</a>
 </form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

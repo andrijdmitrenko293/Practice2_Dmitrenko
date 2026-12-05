@@ -30,4 +30,14 @@ public static class AlbumStore
         var album = Find(id);
         return album != null && _albums.Remove(album);
     }
+    public static void Update(Album updated)
+    {
+        var existing = Find(updated.Id);
+        if (existing == null) return;
+        existing.Title = updated.Title;
+        existing.ArtistName = updated.ArtistName;
+        existing.Year = updated.Year;
+        existing.Genre = updated.Genre;
+        existing.Price = updated.Price;
+    }
 }

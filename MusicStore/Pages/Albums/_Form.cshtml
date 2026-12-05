@@ -1,0 +1,31 @@
+@model MusicStore.Models.Album
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="mb-3">
+    <label asp-for="Title" class="form-label"></label> <span class="text-danger">*</span>
+    <input asp-for="Title" class="form-control" />
+    <span asp-validation-for="Title" class="text-danger small"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="ArtistName" class="form-label"></label> <span class="text-danger">*</span>
+    <input asp-for="ArtistName" class="form-control" />
+    <span asp-validation-for="ArtistName" class="text-danger small"></span>
+</div>
+<div class="row">
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Year" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="Year" class="form-control" />
+        <span asp-validation-for="Year" class="text-danger small"></span>
+    </div>
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Price" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger small"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="Genre" class="form-label"></label> <span class="text-danger">*</span>
+    <input asp-for="Genre" class="form-control" />
+    <span asp-validation-for="Genre" class="text-danger small"></span>
+</div>

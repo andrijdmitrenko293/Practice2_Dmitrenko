@@ -1,12 +1,49 @@
-namespace MusicStore.Models
+using System.ComponentModel.DataAnnotations;
+
+namespace MusicStore.Models;
+
+public class YearRangeAttribute : ValidationAttribute
 {
-    public class Album
+    private readonly int _minYear;
+    public YearRangeAttribute(int minYear) => _minYear = minYear;
+
+    protected override ValidationResult? IsValid(object? value, ValidationContext context)
     {
-        public int Id { get; set; }
-        public int Year { get; set; }
-        public string Title { get; set; } = "";
-        public string ArtistName { get; set; } = "";
-        public decimal Price { get; set; }
-        public string Genre { get; set; } = "";
+        if (value is int year && (year < _minYear || year > DateTime.Now.Year))
+        {
+            return new ValidationResult(
+                $"Поле «{context.DisplayName}» має бути від {_minYear} до {DateTime.Now.Year}.");
+        }
+        return ValidationResult.Success;
     }
+}
+
+public class Album
+{
+    public int Id { get; set; }
+
+    [Display(Name = "Назва альбому")]
+    [Required(ErrorMessage = "Вкажіть {0}.")]
+    [StringLength(200, MinimumLength = 1, ErrorMessage = "{0} має містити від {2} до {1} символів.")]
+    public string Title { get; set; } = "";
+
+    [Display(Name = "Виконавець")]
+    [Required(ErrorMessage = "Вкажіть поле «{0}».")]
+    [RegularExpression(@"^[А-Яа-яІіЇїЄєҐґA-Za-z0-9\s\-'&/\.]+$",
+        ErrorMessage = "Поле «{0}» містить недопустимі символи.")]
+    public string ArtistName { get; set; } = "";
+
+    [Display(Name = "Рік випуску")]
+    [Required(ErrorMessage = "Вкажіть {0}.")]
+    [YearRange(1900)]
+    public int Year { get; set; }
+
+    [Display(Name = "Жанр")]
+    [Required(ErrorMessage = "Вкажіть {0}.")]
+    public string Genre { get; set; } = "";
+
+    [Display(Name = "Ціна, грн")]
+    [Required(ErrorMessage = "Вкажіть ціну.")]
+    [Range(1.00, 10000.00, ErrorMessage = "Ціна має бути від {1} до {2} грн.")]
+    public decimal Price { get; set; }
 }
