@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MusicStore.Models;
+using Microsoft.EntityFrameworkCore;
+using MusicStore.Data;
 
 namespace MusicStore.Pages.Albums;
 
@@ -11,20 +13,23 @@ public class DetailsModel : PageModel
 
     public IActionResult OnGet(int id)
     {
-        var album = AlbumStore.Find(id);
+        var album = _context.Albums
+        .Include(a => a.Artist)
+        .FirstOrDefault(a => a.Id == id);
         if (album == null) return NotFound();
         Album = album;
-        Wishlist = GetWishIds()
-            .Select(AlbumStore.Find)
-            .Where(a => a != null)
-            .Select(a => $"{a!.Title} – {a.ArtistName}")
+        var wishIds = GetWishIds();
+        Wishlist = _context.Albums
+            .Include(a => a.Artist)
+            .Where(a => wishIds.Contains(a.Id))
+            .Select(a => $"{a.Title} – {a.Artist!.Name}")
             .ToList();
         return Page();
     }
 
     public IActionResult OnPostWish(int id)
     {
-        var album = AlbumStore.Find(id);
+        var album = _context.Albums.Find(id);
         if (album == null) return NotFound();
 
         var ids = GetWishIds();
@@ -45,5 +50,11 @@ public class DetailsModel : PageModel
     {
         var raw = TempData.Peek("Wishlist") as string ?? "";
         return raw.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
+    }
+    private readonly AppDbContext _context;
+
+    public DetailsModel(AppDbContext context)
+    {
+        _context = context;
     }
 }

@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MusicStore.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using MusicStore.Data;
 
 namespace MusicStore.Pages.Albums
 {
@@ -9,38 +11,40 @@ namespace MusicStore.Pages.Albums
         [BindProperty]
         public Album Album { get; set; } = default!;
 
-        public IActionResult OnGet(int id)
+        public async Task<IActionResult> OnGetAsync(int id)
         {
-            var album = AlbumStore.Find(id);
-            if (album == null)
-            {
-                return NotFound();
-            }
+            var album = await _context.Albums.FindAsync(id);
+            if (album == null) return NotFound();
+
             Album = album;
+            LoadArtists();
             return Page();
         }
-        public IActionResult OnPost()
+
+        public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
             {
-                return Page();
-            }
-            // Перевірка наявності іншого альбому з такою ж назвою та виконавцем
-            bool exists = AlbumStore.GetAll().Any(a =>
-            a.Id != Album.Id &&
-            a.Title.Equals(Album.Title.Trim(), StringComparison.OrdinalIgnoreCase) &&
-            a.ArtistName.Equals(Album.ArtistName.Trim(), StringComparison.OrdinalIgnoreCase));
-
-            if (exists)
-            {
-                ModelState.AddModelError(string.Empty, "Інший альбом із такою назвою та виконавцем уже існує.");
+                LoadArtists();
                 return Page();
             }
 
-            // Оновлення альбому
-            AlbumStore.Update(Album);
+            _context.Albums.Update(Album);
+            await _context.SaveChangesAsync();
             TempData["Message"] = $"Альбом «{Album.Title}» оновлено.";
-            return RedirectToPage("./Index");
+            return RedirectToPage("Index");
+        }
+        private readonly AppDbContext _context;
+
+        public EditModel(AppDbContext context)
+        {
+            _context = context;
+        }
+
+        private void LoadArtists()
+        {
+            ViewData["Artists"] = new SelectList(
+                _context.Artists.OrderBy(a => a.Name), "Id", "Name");
         }
     }
 }

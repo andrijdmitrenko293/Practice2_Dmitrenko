@@ -31,10 +31,10 @@
                                                     href="@Url.Page("/Index")">Головна</a></li>
                             <li class="nav-item"><a class="nav-link text-nowrap @Active("/Albums/Index")"
                                                         href="@Url.Page("/Albums/Index")">Альбоми</a></li>
-                                <li class="nav-item"><a class="nav-link text-nowrap @Active("/Artists/Info")"
-                                                            href="@Url.Page("/Artists/Info", new { artist = "Queen" })">Виконавці</a></li>
-                                    <li class="nav-item"><a class="nav-link text-nowrap @Active("/Year")"
-                                                                href="@Url.Page("/Year", new { year = 2010 })">Рік</a></li>
+                                <li class="nav-item"><a class="nav-link text-nowrap @Active("/Artists/Index")"
+                                                            href="@Url.Page("/Artists/Index")">Виконавці</a></li>
+                                    <li class="nav-item"><a class="nav-link text-nowrap @Active(page: "/Year")"
+                                                                href="@Url.Page(pageName: "/Year")">Рік</a></li>
                                         <li class="nav-item"><a class="nav-link text-nowrap @Active("/About")"
                                                                     href="@Url.Page("/About")">Про нас</a></li>
                                             <li class="nav-item"><a class="nav-link text-nowrap @Active("/Contacts")"

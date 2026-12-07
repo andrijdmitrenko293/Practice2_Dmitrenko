@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-
+using System.ComponentModel.DataAnnotations.Schema;
 namespace MusicStore.Models;
 
 public class YearRangeAttribute : ValidationAttribute
@@ -27,12 +27,6 @@ public class Album
     [StringLength(200, MinimumLength = 1, ErrorMessage = "{0} має містити від {2} до {1} символів.")]
     public string Title { get; set; } = "";
 
-    [Display(Name = "Виконавець")]
-    [Required(ErrorMessage = "Вкажіть поле «{0}».")]
-    [RegularExpression(@"^[А-Яа-яІіЇїЄєҐґA-Za-z0-9\s\-'&/\.]+$",
-        ErrorMessage = "Поле «{0}» містить недопустимі символи.")]
-    public string ArtistName { get; set; } = "";
-
     [Display(Name = "Рік випуску")]
     [Required(ErrorMessage = "Вкажіть {0}.")]
     [YearRange(1900)]
@@ -45,5 +39,10 @@ public class Album
     [Display(Name = "Ціна, грн")]
     [Required(ErrorMessage = "Вкажіть ціну.")]
     [Range(1.00, 10000.00, ErrorMessage = "Ціна має бути від {1} до {2} грн.")]
+    [Column(TypeName = "decimal(18,2)")]
     public decimal Price { get; set; }
+
+    [Display(Name = "Виконавець")]
+    public int ArtistId { get; set; }
+    public Artist? Artist { get; set; }
 }

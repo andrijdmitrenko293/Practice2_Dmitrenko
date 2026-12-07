@@ -1,13 +1,29 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using MusicStore.Data;
+using MusicStore.Models;
 
 namespace MusicStore.Pages.Artists;
 
 public class InfoModel : PageModel
 {
-    public string? Artist { get; private set; }
+    private readonly AppDbContext _context;
 
-    public void OnGet(string? artist)
+    public InfoModel(AppDbContext context)
     {
-        Artist = artist;
+        _context = context;
+    }
+
+    public Artist? Artist { get; private set; }
+
+    public async Task OnGetAsync(string? artist)
+    {
+        if (!string.IsNullOrWhiteSpace(artist))
+        {
+            Artist = await _context.Artists
+                .Include(a => a.Albums)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(a => a.Name == artist);
+        }
     }
 }

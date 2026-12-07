@@ -1,14 +1,52 @@
 @page "{artist?}"
 @model MusicStore.Pages.Artists.InfoModel
 @{
-    ViewData["Title"] = "Інформація про виконавця";
+    ViewData["Title"] = Model.Artist?.Name ?? "Інформація про виконавця";
 }
-<h1>@ViewData["Title"]</h1>
-@if (string.IsNullOrWhiteSpace(Model.Artist))
+
+@if (Model.Artist == null)
 {
-    <p>Вкажіть виконавця в адресі, наприклад /Artists/Info/Queen</p>
+    <div class="alert alert-warning">Виконавця не знайдено.</div>
+    <a asp-page="Index" class="btn btn-secondary">До списку виконавців</a>
 }
 else
 {
-    <p>Інформація про: @Model.Artist</p>
+    <h1>@Model.Artist.Name</h1>
+    <p class="text-muted">Країна: @Model.Artist.Country</p>
+
+    <h4 class="mt-4">Альбоми виконавця</h4>
+    @if (Model.Artist.Albums.Count == 0)
+    {
+        <p>У цього виконавця ще немає доданих альбомів.</p>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Назва</th>
+                    <th>Рік</th>
+                    <th>Жанр</th>
+                    <th>Ціна</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var album in Model.Artist.Albums.OrderBy(a => a.Year))
+                {
+                    <tr>
+                        <td>@album.Title</td>
+                        <td>@album.Year</td>
+                        <td>@album.Genre</td>
+                        <td>@album.Price.ToString("N2") грн</td>
+                        <td>
+                            <a asp-page="/Albums/Details" asp-route-id="@album.Id" class="btn btn-sm btn-outline-primary">Деталі</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <a asp-page="Index" class="btn btn-secondary mt-2">Назад до виконавців</a>
 }

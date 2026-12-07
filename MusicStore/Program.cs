@@ -1,11 +1,13 @@
-var builder = WebApplication.CreateBuilder(args); // створює конструктор застосунку: конфігурація, журналювання, сервер Kestrel
+using Microsoft.EntityFrameworkCore;
+using MusicStore.Data;
 
-// Add services to the container.
-builder.Services.AddRazorPages() // реєструє сервіси Razor Pages у контейнері залежностей
-    .AddMvcOptions(o => o.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true); // вимикає автоматичні англійські повідомлення «field is required» для string, щоб працювали перевірки
+var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddRazorPages();
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-var app = builder.Build(); // збирає застосунок; далі налаштовується конвеєр middleware
+var app = builder.Build();
 
 app.Use(async (context, next) => // власний middleware: виконується для кожного запиту
 {

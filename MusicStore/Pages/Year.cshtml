@@ -1,6 +1,60 @@
-@page "{year:int:range(2000,2030)}"
-@model YearModel
+@page "{year:int?}"
+@model MusicStore.Pages.YearModel
 @{
-    ViewData["Title"] = "Рік випуску";
+    ViewData["Title"] = Model.Year.HasValue ? $"Альбоми {Model.Year} року" : "Альбоми за роками";
 }
-<h1>Альбоми за @Model.Year рік</h1>
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="d-flex flex-wrap gap-2 my-3">
+    <a asp-page="/Year" asp-route-year=""
+       class="btn btn-sm @(Model.Year == null ? "btn-primary" : "btn-outline-primary")">
+        Усі роки
+    </a>
+    @foreach (var y in Model.AvailableYears)
+    {
+        <a asp-page="/Year" asp-route-year="@y"
+           class="btn btn-sm @(Model.Year == y ? "btn-primary" : "btn-outline-primary")">
+            @y
+        </a>
+    }
+</div>
+
+@if (Model.Albums.Count == 0)
+{
+    <div class="alert alert-info">Альбомів за обраний рік не знайдено.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Назва</th>
+                <th>Виконавець</th>
+                <th>Рік</th>
+                <th>Жанр</th>
+                <th>Ціна</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var album in Model.Albums)
+            {
+                <tr>
+                    <td>@album.Title</td>
+                    <td>
+                        <a asp-page="/Artists/Info" asp-route-artist="@album.Artist?.Name">
+                            @album.Artist?.Name
+                        </a>
+                    </td>
+                    <td>@album.Year</td>
+                    <td>@album.Genre</td>
+                    <td>@album.Price.ToString("N2") грн</td>
+                    <td>
+                        <a asp-page="/Albums/Details" asp-route-id="@album.Id" class="btn btn-sm btn-outline-primary">Деталі</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

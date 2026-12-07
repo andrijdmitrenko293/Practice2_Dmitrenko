@@ -8,9 +8,11 @@
     <span asp-validation-for="Title" class="text-danger small"></span>
 </div>
 <div class="mb-3">
-    <label asp-for="ArtistName" class="form-label"></label> <span class="text-danger">*</span>
-    <input asp-for="ArtistName" class="form-control" />
-    <span asp-validation-for="ArtistName" class="text-danger small"></span>
+    <label asp-for="ArtistId" class="form-label">Виконавець</label>
+    <select asp-for="ArtistId" asp-items="@(ViewData["Artists"] as SelectList)" class="form-select">
+        <option value="">-- Оберіть виконавця --</option>
+    </select>
+    <span asp-validation-for="ArtistId" class="text-danger"></span>
 </div>
 <div class="row">
     <div class="col-sm-6 mb-3">

@@ -1,6 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MusicStore.Models;
+using Microsoft.EntityFrameworkCore;
+using MusicStore.Data;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace MusicStore.Pages.Albums
 {
@@ -10,30 +13,37 @@ namespace MusicStore.Pages.Albums
         public Album Album { get; set; } = new Album() { Year = DateTime.Now.Year };
         public List<string> Genres { get; } = new List<string> { "Rock", "Pop", "Jazz", "Classical", "Electronic" };
 
-        public void OnGet()
+        public async Task OnGetAsync()
         {
+            await LoadArtistsAsync();
         }
 
-        public IActionResult OnPost()
+        public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
             {
+                await LoadArtistsAsync();
                 return Page();
             }
 
-            bool exists = AlbumStore.GetAll().Any(a =>
-                a.Title.Equals(Album.Title.Trim(), StringComparison.OrdinalIgnoreCase) &&
-                a.ArtistName.Equals(Album.ArtistName.Trim(), StringComparison.OrdinalIgnoreCase));
-
-            if (exists)
-            {
-                ModelState.AddModelError(string.Empty, "Альбом із такою назвою та виконавцем уже існує.");
-                return Page();
-            }
-
-            AlbumStore.Add(Album);
+            _context.Albums.Add(Album);
+            await _context.SaveChangesAsync();
             TempData["Message"] = $"Альбом «{Album.Title}» додано.";
             return RedirectToPage("Index");
+        }
+        private readonly AppDbContext _context;
+
+        public CreateModel(AppDbContext context)
+        {
+            _context = context;
+        }
+
+        private async Task LoadArtistsAsync()
+        {
+            var artists = await _context.Artists
+                .OrderBy(a => a.Name)
+                .ToListAsync();
+            ViewData["Artists"] = new SelectList(artists, "Id", "Name");
         }
     }
 }

@@ -17,7 +17,7 @@
         <div class="col">
             <div class="card h-100 shadow-sm album-card">
                 <div class="card-body">
-                    <h5 class="card-title">Альбоми</h5>
+                    <h5 class="card-title">Альбоми (@Model.AlbumsCount)</h5>
                     <p class="card-text">Каталог альбомів у вигляді таблиці та карток.</p>
                     <a asp-page="/Albums/Index" class="btn btn-outline-primary">Відкрити</a>
                 </div>
@@ -26,9 +26,9 @@
         <div class="col">
             <div class="card h-100 shadow-sm album-card">
                 <div class="card-body">
-                    <h5 class="card-title">Виконавці</h5>
-                    <p class="card-text">Інформація про виконавців.</p>
-                    <a asp-page="/Artists/Info" asp-route-artist="Queen" class="btn btn-outline-primary">Відкрити</a>
+                    <h5 class="card-title">Виконавці (@Model.ArtistsCount)</h5>
+                    <p class="card-text">Інформація про виконавців та їхні релізи.</p>
+                    <a asp-page="/Artists/Index" class="btn btn-outline-primary">Відкрити</a>
                 </div>
             </div>
         </div>

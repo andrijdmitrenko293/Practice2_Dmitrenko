@@ -13,7 +13,7 @@
                 <span class="badge bg-warning text-dark">Класика</span>
             }
         </h5>
-        <h6 class="card-subtitle mb-2 text-muted">@Model.ArtistName</h6>
+        <h6 class="card-subtitle mb-2 text-muted">@Model.Artist?.Name</h6>
         <p class="card-text mb-1">Жанр: @Model.Genre</p>
         <p class="card-text mb-0">Рік: @Model.Year</p>
     </div>
@@ -24,6 +24,8 @@
             <form method="post" asp-page="/Albums/Index" asp-page-handler="Delete" asp-route-id="@Model.Id"
                   asp-route-view="@view" asp-route-search="@search" onsubmit="return confirm('Видалити альбом?');">
                 <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
+                <a asp-page="/Albums/Edit" asp-route-id="@Model.Id"
+                   class="btn btn-sm btn-outline-primary">Редагувати</a>
             </form>
         </div>
     </div>
