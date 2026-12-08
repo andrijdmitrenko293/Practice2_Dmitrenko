@@ -32,6 +32,11 @@ public class Album
     [YearRange(1900)]
     public int Year { get; set; }
 
+    [Display(Name = "Кількість треків")]
+    [Required(ErrorMessage = "Вкажіть {0}.")]
+    [Range(1, 200, ErrorMessage = "{0} має бути від {1} до {2}.")]
+    public int TrackCount { get; set; } = 10;
+
     [Display(Name = "Жанр")]
     [Required(ErrorMessage = "Вкажіть {0}.")]
     public string Genre { get; set; } = "";
@@ -39,10 +44,15 @@ public class Album
     [Display(Name = "Ціна, грн")]
     [Required(ErrorMessage = "Вкажіть ціну.")]
     [Range(1.00, 10000.00, ErrorMessage = "Ціна має бути від {1} до {2} грн.")]
+    [DisplayFormat(DataFormatString = "{0:N2} грн")]
     [Column(TypeName = "decimal(18,2)")]
     public decimal Price { get; set; }
 
     [Display(Name = "Виконавець")]
     public int ArtistId { get; set; }
+
     public Artist? Artist { get; set; }
+
+    [Timestamp]
+    public byte[]? RowVersion { get; set; }
 }

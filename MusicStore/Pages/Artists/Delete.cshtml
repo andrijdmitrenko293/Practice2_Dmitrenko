@@ -1,0 +1,32 @@
+@page
+@model MusicStore.Pages_Artists.DeleteModel
+
+@{
+    ViewData["Title"] = "Видалення виконавця";
+}
+
+<h1 class="h3 mb-3">Видалення виконавця</h1>
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="alert alert-warning" role="alert">
+    Ви впевнені, що хочете видалити цього виконавця? <strong>Цю дію неможливо скасувати.</strong>
+</div>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Artist.Name)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Artist.Name)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Artist.Country)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Artist.Country)</dd>
+        </dl>
+    </div>
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="Artist.Id" />
+    <button type="submit" class="btn btn-danger">Видалити</button>
+    <a asp-page="./Index" class="btn btn-outline-secondary">Скасувати</a>
+</form>

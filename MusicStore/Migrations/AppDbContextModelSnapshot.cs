@@ -39,10 +39,18 @@ namespace MusicStore.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("TrackCount")
+                        .HasColumnType("int");
 
                     b.Property<int>("Year")
                         .HasColumnType("int");
@@ -64,6 +72,7 @@ namespace MusicStore.Migrations
                             Genre = "Рок",
                             Price = 650m,
                             Title = "A Night at the Opera",
+                            TrackCount = 10,
                             Year = 1975
                         },
                         new
@@ -73,6 +82,7 @@ namespace MusicStore.Migrations
                             Genre = "Рок",
                             Price = 580m,
                             Title = "The Game",
+                            TrackCount = 10,
                             Year = 1980
                         },
                         new
@@ -82,6 +92,7 @@ namespace MusicStore.Migrations
                             Genre = "Рок",
                             Price = 620m,
                             Title = "Innuendo",
+                            TrackCount = 10,
                             Year = 1991
                         },
                         new
@@ -91,6 +102,7 @@ namespace MusicStore.Migrations
                             Genre = "Рок",
                             Price = 450m,
                             Title = "Суперсиметрія",
+                            TrackCount = 10,
                             Year = 2003
                         },
                         new
@@ -100,6 +112,7 @@ namespace MusicStore.Migrations
                             Genre = "Рок",
                             Price = 480m,
                             Title = "Gloria",
+                            TrackCount = 10,
                             Year = 2005
                         },
                         new
@@ -109,6 +122,7 @@ namespace MusicStore.Migrations
                             Genre = "Рок",
                             Price = 520m,
                             Title = "Земля",
+                            TrackCount = 10,
                             Year = 2013
                         },
                         new
@@ -118,6 +132,7 @@ namespace MusicStore.Migrations
                             Genre = "Рок",
                             Price = 500m,
                             Title = "Без меж",
+                            TrackCount = 10,
                             Year = 2016
                         },
                         new
@@ -127,6 +142,7 @@ namespace MusicStore.Migrations
                             Genre = "Прогресивний рок",
                             Price = 750m,
                             Title = "The Dark Side of the Moon",
+                            TrackCount = 10,
                             Year = 1973
                         },
                         new
@@ -136,6 +152,7 @@ namespace MusicStore.Migrations
                             Genre = "Прогресивний рок",
                             Price = 720m,
                             Title = "Wish You Were Here",
+                            TrackCount = 10,
                             Year = 1975
                         },
                         new
@@ -145,6 +162,7 @@ namespace MusicStore.Migrations
                             Genre = "Прогресивний рок",
                             Price = 800m,
                             Title = "The Wall",
+                            TrackCount = 10,
                             Year = 1979
                         });
                 });

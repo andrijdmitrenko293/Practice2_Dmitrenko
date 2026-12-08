@@ -1,0 +1,36 @@
+@page
+@model MusicStore.Pages_Artists.CreateModel
+@{
+    ViewData["Title"] = "Новий виконавець";
+}
+
+<h1 class="h3 mb-3">Новий виконавець</h1>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Artist.Name" class="form-label"></label>
+                    <input asp-for="Artist.Name" class="form-control" />
+                    <span asp-validation-for="Artist.Name" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Artist.Country" class="form-label"></label>
+                    <input asp-for="Artist.Country" class="form-control" />
+                    <span asp-validation-for="Artist.Country" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success">Створити</button>
+                <a asp-page="Index" class="btn btn-outline-secondary">Скасувати</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

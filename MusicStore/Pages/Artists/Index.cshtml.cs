@@ -1,50 +1,31 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using MusicStore.Data;
 using MusicStore.Models;
 
-namespace MusicStore.Pages.Artists;
-
-public class IndexModel : PageModel
+namespace MusicStore.Pages_Artists
 {
-    private readonly AppDbContext _context;
-
-    public IndexModel(AppDbContext context)
+    public class IndexModel : PageModel
     {
-        _context = context;
-    }
+        private readonly MusicStore.Data.AppDbContext _context;
 
-    public List<Artist> Artists { get; private set; } = new();
-
-    [BindProperty]
-    public Artist NewArtist { get; set; } = new();
-
-    public async Task OnGetAsync()
-    {
-        await LoadArtistsAsync();
-    }
-
-    public async Task<IActionResult> OnPostAsync()
-    {
-        if (!ModelState.IsValid)
+        public IndexModel(MusicStore.Data.AppDbContext context)
         {
-            await LoadArtistsAsync();
-            return Page();
+            _context = context;
         }
 
-        _context.Artists.Add(NewArtist);
-        await _context.SaveChangesAsync();
-        TempData["Message"] = $"Виконавця «{NewArtist.Name}» додано.";
-        return RedirectToPage();
-    }
+        public IList<Artist> Artists { get; set; } = default!;
 
-    private async Task LoadArtistsAsync()
-    {
-        Artists = await _context.Artists
-            .Include(a => a.Albums)
-            .OrderBy(a => a.Name)
-            .AsNoTracking()
-            .ToListAsync();
+        public async Task OnGetAsync()
+        {
+            Artists = await _context.Artists
+                .AsNoTracking()
+                .ToListAsync();
+        }
     }
 }

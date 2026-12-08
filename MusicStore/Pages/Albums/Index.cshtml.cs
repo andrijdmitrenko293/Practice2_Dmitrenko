@@ -6,76 +6,65 @@ using Microsoft.EntityFrameworkCore;
 using MusicStore.Data;
 using MusicStore.Models;
 
-namespace MusicStore.Pages.Albums;
-
-public class IndexModel : PageModel
+namespace MusicStore.Pages_Albums
 {
-    private readonly AppDbContext _context;
-
-    public IndexModel(AppDbContext context)
+    public class IndexModel : PageModel
     {
-        _context = context;
-    }
+        private readonly AppDbContext _context;
 
-    [BindProperty(SupportsGet = true)]
-    public string? Search { get; set; }
-
-    public List<Album> Albums { get; private set; } = new();
-
-    public async Task OnGetAsync()
-    {
-        Albums = await GetFilteredAlbumsAsync();
-    }
-
-    public async Task<IActionResult> OnPostDeleteAsync(int id, string? view)
-    {
-        var album = await _context.Albums.FindAsync(id);
-        if (album != null)
+        public IndexModel(AppDbContext context)
         {
-            _context.Albums.Remove(album);
-            await _context.SaveChangesAsync();
-            TempData["Message"] = "Альбом видалено.";
-        }
-        else
-        {
-            TempData["Message"] = "Альбом не знайдено.";
-        }
-        return RedirectToPage(new { view, Search });
-    }
-
-    public async Task<IActionResult> OnGetExportAsync()
-    {
-        var albums = await GetFilteredAlbumsAsync();
-        var sb = new StringBuilder();
-        sb.AppendLine("Id;Назва;Виконавець;Рік;Жанр;Ціна");
-        foreach (var a in albums)
-        {
-            sb.AppendLine(string.Join(";",
-                a.Id, Csv(a.Title), Csv(a.Artist?.Name ?? ""), a.Year, Csv(a.Genre),
-                a.Price.ToString("0.00", CultureInfo.InvariantCulture)));
+            _context = context;
         }
 
-        // UTF-8 з BOM, щоб Excel правильно відкрив кирилицю
-        var bytes = new UTF8Encoding(true).GetPreamble()
-            .Concat(Encoding.UTF8.GetBytes(sb.ToString()))
-            .ToArray();
-        return File(bytes, "text/csv; charset=utf-8", "albums.csv");
-    }
+        [BindProperty(SupportsGet = true)]
+        public string? Search { get; set; }
 
-    private async Task<List<Album>> GetFilteredAlbumsAsync()
-    {
-        var query = _context.Albums
-            .Include(a => a.Artist)
-            .AsNoTracking();
+        public List<Album> Albums { get; private set; } = new();
 
-        if (!string.IsNullOrWhiteSpace(Search))
+        public async Task OnGetAsync()
         {
-            query = query.Where(a => a.Title.Contains(Search));
+            Albums = await GetFilteredAlbumsAsync();
         }
 
-        return await query.ToListAsync();
-    }
+        public async Task<IActionResult> OnGetExportAsync()
+        {
+            var albums = await GetFilteredAlbumsAsync();
 
-    private static string Csv(string s) =>
-        s.Contains(';') || s.Contains('"') ? "\"" + s.Replace("\"", "\"\"") + "\"" : s;
+            var sb = new StringBuilder();
+            sb.AppendLine("Назва альбому;Виконавець;Рік випуску;Кількість треків;Жанр;Ціна, грн");
+
+            foreach (var a in albums)
+            {
+                var artistName = a.Artist?.Name ?? "";
+                var price = a.Price.ToString("F2", CultureInfo.InvariantCulture);
+                sb.AppendLine($"{a.Title};{artistName};{a.Year};{a.TrackCount};{a.Genre};{price}");
+            }
+
+            var preamble = Encoding.UTF8.GetPreamble();
+            var body = Encoding.UTF8.GetBytes(sb.ToString());
+            var bytes = preamble.Concat(body).ToArray();
+
+            return File(bytes, "text/csv; charset=utf-8", "albums.csv");
+        }
+
+        private async Task<List<Album>> GetFilteredAlbumsAsync()
+        {
+            var query = _context.Albums
+                .Include(a => a.Artist)
+                .AsNoTracking()
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(Search))
+            {
+                var term = Search.Trim();
+                query = query.Where(a =>
+                    a.Title.Contains(term) ||
+                    (a.Artist != null && a.Artist.Name.Contains(term)) ||
+                    a.Genre.Contains(term));
+            }
+
+            return await query.ToListAsync();
+        }
+    }
 }

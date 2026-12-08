@@ -1,0 +1,19 @@
+@page
+@model MusicStore.Pages_Artists.DetailsModel
+@{
+    ViewData["Title"] = "Деталі виконавця";
+}
+
+<h1 class="h3 mb-3">Деталі виконавця</h1>
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Artist.Name)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Artist.Name)</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Artist.Country)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Artist.Country)</dd>
+        </dl>
+    </div>
+</div>
+<a asp-page="./Edit" asp-route-id="@Model.Artist.Id" class="btn btn-primary">Редагувати</a>
+<a asp-page="./Index" class="btn btn-outline-secondary">До списку</a>

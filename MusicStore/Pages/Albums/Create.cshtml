@@ -1,16 +1,65 @@
 @page
-@model MusicStore.Pages.Albums.CreateModel
+@model MusicStore.Pages_Albums.CreateModel
+
 @{
     ViewData["Title"] = "Новий альбом";
 }
 
 <h1 class="h3 mb-3">Новий альбом</h1>
-<form method="post" novalidate class="col-md-6">
-    <partial name="_Form" for="Album" />
-    <button type="submit" class="btn btn-primary">Створити</button>
-    <a asp-page="Index" class="btn btn-link">Скасувати</a>
-</form>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Album.Title" class="form-label"></label>
+                    <input asp-for="Album.Title" class="form-control" />
+                    <span asp-validation-for="Album.Title" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Album.ArtistId" class="form-label"></label>
+                    <select asp-for="Album.ArtistId" class="form-select" asp-items="ViewBag.ArtistId"></select>
+                    <span asp-validation-for="Album.ArtistId" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Album.Year" class="form-label"></label>
+                    <input asp-for="Album.Year" class="form-control" />
+                    <span asp-validation-for="Album.Year" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Album.TrackCount" class="form-label"></label>
+                    <input asp-for="Album.TrackCount" class="form-control" />
+                    <span asp-validation-for="Album.TrackCount" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Album.Genre" class="form-label"></label>
+                    <input asp-for="Album.Genre" class="form-control" />
+                    <span asp-validation-for="Album.Genre" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Album.Price" class="form-label"></label>
+                    <input asp-for="Album.Price" class="form-control" />
+                    <span asp-validation-for="Album.Price" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success">Створити</button>
+                <a asp-page="Index" class="btn btn-outline-secondary">Скасувати</a>
+            </div>
+        </form>
+    </div>
+</div>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }
