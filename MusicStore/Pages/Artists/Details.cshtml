@@ -15,5 +15,23 @@
         </dl>
     </div>
 </div>
+<h4 class="mt-4">Альбоми (@Model.Artist.Albums.Count)</h4>
+
+@if (Model.Artist.Albums.Any())
+{
+    <ul class="list-group mb-3">
+        @foreach (var album in Model.Artist.Albums.OrderBy(a => a.Year))
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span><strong>@album.Title</strong> (@album.Year) — @album.Genre</span>
+                <span class="badge bg-success rounded-pill">@album.Price.ToString("N2") грн</span>
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p class="text-muted">У цього виконавця ще немає доданих альбомів.</p>
+}
 <a asp-page="./Edit" asp-route-id="@Model.Artist.Id" class="btn btn-primary">Редагувати</a>
 <a asp-page="./Index" class="btn btn-outline-secondary">До списку</a>

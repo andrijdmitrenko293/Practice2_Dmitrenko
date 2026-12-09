@@ -1,0 +1,31 @@
+@page
+@model MusicStore.Pages.Reports.IndexModel
+@{
+    ViewData["Title"] = "Статистика каталогу";
+}
+
+<h1 class="h3 mb-3">Статистика за виконавцями</h1>
+
+<table class="table table-striped table bordered align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>Виконавець</th>
+            <th class="text-end">Кількість альбомів</th>
+            <th class="text-end">Середня ціна, грн</th>
+            <th class="text-end">Загальна вартість, грн</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var artist in Model.Stats)
+        {
+            <tr>
+                <td>@artist.Name</td>
+                <td class="text-center">@artist.AlbumCount</td>
+                <td class="text-end">@artist.AveragePrice.ToString("F2")</td>
+                <td class="text-end">@artist.TotalValue.ToString("F2")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+    
+<a asp-page="/Artists/Index" class="btn btn-outline-secondary">До каталогу виконавців</a>

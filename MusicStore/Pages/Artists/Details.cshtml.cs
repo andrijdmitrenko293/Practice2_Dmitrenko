@@ -28,7 +28,10 @@ namespace MusicStore.Pages_Artists
                 return NotFound();
             }
 
-            var artist = await _context.Artists.FirstOrDefaultAsync(m => m.Id == id);
+            var artist = await _context.Artists
+            .Include(a => a.Albums)
+            .AsNoTracking()
+            .FirstOrDefaultAsync(m => m.Id == id);
 
             if (artist is not null)
             {

@@ -6,8 +6,11 @@
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3">Виконавці</h1>
-    <a asp-page="Create" class="btn btn-success">Додати виконавця</a>
+    <h1 class="h3 mb-0">Виконавці</h1>
+    <div class="d-flex gap-2">
+        <a asp-page="Create" class="btn btn-success">Додати виконавця</a>
+        <a asp-page="/Reports/Index" class="btn btn-outline-primary">Статистика</a>
+    </div>
 </div>
 
 <table class="table table-striped table-hover align-middle">
